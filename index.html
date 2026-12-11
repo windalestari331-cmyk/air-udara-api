@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Air, Udara, dan Api - Media Belajar TK B</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Bilah Atas Navigasi & Kontrol Suara -->
+  <header class="top-bar" id="topBar">
+    <button class="btn-nav btn-home" id="btnHome" onclick="kembaliKeMenu()" aria-label="Ke Menu Utama">
+      🏠 <span>Menu</span>
+    </button>
+    <div class="top-title" id="topTitle">Petualangan Air, Udara & Api</div>
+    <div class="audio-controls">
+      <button class="btn-nav btn-repeat" id="btnRepeatVoice" onclick="ulangNarasi()" title="Ulangi Suara Narasi">
+        🔊 <span>Ulangi</span>
+      </button>
+      <button class="btn-nav btn-music" id="btnMusic" onclick="toggleMusik()" title="Nyalakan atau Matikan Musik">
+        🎵 <span id="musicLabel">Musik: Mati</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="badge-tk">TK KELOMPOK B (USIA 5–6 TAHUN)</div>
+        <h1 class="main-title">PETUALANGAN<br /><span>AIR</span>, <span>UDARA</span>, DAN <span>API</span></h1>
+
+        <!-- Ilustrasi Kartun SVG 3 Sahabat Alam -->
+        <div class="hero-characters" aria-hidden="true">
+          <!-- Karakter Air -->
+          <div class="char-box char-air">
+            <svg viewBox="0 0 120 130" class="svg-char float-slow">
+              <path d="M60 12 C60 12 20 62 20 88 C20 110 38 124 60 124 C82 124 100 110 100 88 C100 62 60 12 60 12 Z" fill="#29B6F6" stroke="#0288D1" stroke-width="4"/>
+              <ellipse cx="44" cy="65" rx="7" ry="14" fill="#B3E5FC" opacity="0.7" transform="rotate(-20 44 65)"/>
+              <circle cx="46" cy="84" r="6" fill="#1A237E"/>
+              <circle cx="74" cy="84" r="6" fill="#1A237E"/>
+              <circle cx="48" cy="82" r="2" fill="#FFFFFF"/>
+              <circle cx="76" cy="82" r="2" fill="#FFFFFF"/>
+              <path d="M48 98 Q60 110 72 98" fill="none" stroke="#1A237E" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" cy="94" r="5" fill="#FF8A80" opacity="0.7"/>
+              <circle cx="84" cy="94" r="5" fill="#FF8A80" opacity="0.7"/>
+            </svg>
+            <span class="char-tag tag-air">Si Air</span>
+          </div>
+
+          <!-- Karakter Udara -->
+          <div class="char-box char-udara">
+            <svg viewBox="0 0 140 130" class="svg-char float-med">
+              <path d="M35 95 C20 95 12 84 12 72 C12 60 22 50 34 50 C38 32 54 20 72 20 C93 20 110 36 112 56 C123 58 130 67 130 78 C130 89 120 95 108 95 Z" fill="#E0F7FA" stroke="#00ACC1" stroke-width="4"/>
+              <circle cx="55" cy="66" r="6" fill="#006064"/>
+              <circle cx="85" cy="66" r="6" fill="#006064"/>
+              <circle cx="57" cy="64" r="2" fill="#FFFFFF"/>
+              <circle cx="87" cy="64" r="2" fill="#FFFFFF"/>
+              <path d="M60 78 Q70 88 80 78" fill="none" stroke="#006064" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 108 Q50 102 75 108 T122 106" fill="none" stroke="#4DD0E1" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="char-tag tag-udara">Si Udara</span>
+          </div>
+
+          <!-- Karakter Api -->
+          <div class="char-box char-api">
+            <svg viewBox="0 0 120 130" class="svg-char flicker-anim">
+              <path d="M60 12 C60 12 96 48 96 84 C96 108 80 124 60 124 C40 124 24 108 24 84 C24 64 36 46 42 40 C40 52 46 58 46 58 C46 38 60 12 60 12 Z" fill="#FF7043" stroke="#E64A19" stroke-width="4"/>
+              <path d="M60 44 C60 44 80 66 80 88 C80 102 71 114 60 114 C49 114 40 102 40 88 C40 66 60 44 60 44 Z" fill="#FFCA28"/>
+              <circle cx="48" cy="86" r="5.5" fill="#3E2723"/>
+              <circle cx="72" cy="86" r="5.5" fill="#3E2723"/>
+              <circle cx="50" cy="84" r="2" fill="#FFFFFF"/>
+              <circle cx="74" cy="84" r="2" fill="#FFFFFF"/>
+              <path d="M50 98 Q60 108 70 98" fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="char-tag tag-api">Si Api</span>
+          </div>
+        </div>
+
+        <!-- Input Identitas Anak (Opsional) -->
+        <div class="identity-form">
+          <div class="input-group">
+            <label for="inputNamaAnak">🧒 Nama Anak (Opsional):</label>
+            <input type="text" id="inputNamaAnak" placeholder="Contoh: Aisyah / Budi" maxlength="30" />
+          </div>
+          <div class="input-group">
+            <label for="inputNamaSekolah">🏫 Nama Sekolah TK (Opsional):</label>
+            <input type="text" id="inputNamaSekolah" placeholder="Contoh: TK Tunas Bangsa" maxlength="40" />
+          </div>
+        </div>
+
+        <button class="btn-start-big" onclick="mulaiBelajar()">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENU UTAMA ==================== -->
+    <section id="screen-menu" class="screen">
+      <div class="greeting-banner">
+        <h2 id="greetingText">Halo, Teman Hebat! Pilih petualanganmu hari ini:</h2>
+      </div>
+
+      <div class="menu-grid">
+        <!-- 3 Menu Materi -->
+        <button class="menu-card card-air" onclick="bukaMateri('air')">
+          <div class="menu-icon">💧</div>
+          <h3>Ayo Mengenal Air</h3>
+          <p>Ciri, manfaat, dan cara hemat air</p>
+        </button>
+
+        <button class="menu-card card-udara" onclick="bukaMateri('udara')">
+          <div class="menu-icon">🌬️</div>
+          <h3>Ayo Mengenal Udara</h3>
+          <p>Bernapas, kincir angin, dan udara bersih</p>
+        </button>
+
+        <button class="menu-card card-api" onclick="bukaMateri('api')">
+          <div class="menu-icon">🔥</div>
+          <h3>Ayo Mengenal Api</h3>
+          <p>Manfaat api dan cara menjaga keselamatan</p>
+        </button>
+
+        <!-- Menu Permainan, Kuis, & Evaluasi -->
+        <button class="menu-card card-game" onclick="bukaMenuPermainan()">
+          <div class="menu-icon">🎮</div>
+          <h3>Permainan Seru</h3>
+          <p>4 permainan edukatif penuh warna</p>
+        </button>
+
+        <button class="menu-card card-quiz" onclick="mulaiKuis()">
+          <div class="menu-icon">⭐</div>
+          <h3>Kuis & Evaluasi</h3>
+          <p>15 soal bergambar & kumpulkan bintang</p>
+        </button>
+
+        <button class="menu-card card-report" onclick="bukaHalamanHasil(false)">
+          <div class="menu-icon">🏆</div>
+          <h3>Hasil Belajarku</h3>
+          <p>Lihat nilai, bintang, dan kirim rapor</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RUANG MATERI PEMBELAJARAN ==================== -->
+    <section id="screen-materi" class="screen">
+      <div class="materi-container" id="materiContainer">
+        <div class="materi-header">
+          <span class="materi-badge" id="materiBadge">MATERI AIR</span>
+          <span class="materi-step" id="materiStep">1 / 6</span>
+        </div>
+
+        <div class="materi-stage" id="materiStage">
+          <!-- Konten SVG dan animasi interaktif dirender oleh script.js -->
+        </div>
+
+        <div class="materi-text-box">
+          <h2 id="materiTitle">Judul Slide</h2>
+          <p id="materiDesc">Penjelasan singkat</p>
+          <div id="materiInteractiveHint" class="interactive-hint"></div>
+        </div>
+
+        <div class="materi-nav">
+          <button class="btn-step btn-prev" id="btnMateriPrev" onclick="slideMateri(-1)">
+            ⬅️ Sebelumnya
+          </button>
+          <button class="btn-step btn-sound" onclick="ulangNarasi()">
+            🔊 Dengar Lagi
+          </button>
+          <button class="btn-step btn-next" id="btnMateriNext" onclick="slideMateri(1)">
+            Lanjut ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MENU PILIHAN 4 PERMAINAN ==================== -->
+    <section id="screen-game-select" class="screen">
+      <div class="section-header">
+        <h2>🎮 Pilih Permainan Edukatif</h2>
+        <p>Ayo bermain sambil belajar mengenal Air, Udara, dan Api!</p>
+      </div>
+
+      <div class="game-select-grid">
+        <button class="game-tile tile-1" onclick="mulaiGame(1)">
+          <span class="tile-emoji">🗂️</span>
+          <h3>1. Kelompokkan Gambar</h3>
+          <p>Masukkan benda ke kotak Air, Udara, atau Api</p>
+        </button>
+
+        <button class="game-tile tile-2" onclick="mulaiGame(2)">
+          <span class="tile-emoji">🧩</span>
+          <h3>2. Cocokkan Manfaatnya</h3>
+          <p>Pasangkan gambar dengan kegunaannya</p>
+        </button>
+
+        <button class="game-tile tile-3" onclick="mulaiGame(3)">
+          <span class="tile-emoji">⭕❌</span>
+          <h3>3. Benar atau Salah?</h3>
+          <p>Pilih perilaku yang aman dan benar</p>
+        </button>
+
+        <button class="game-tile tile-4" onclick="mulaiGame(4)">
+          <span class="tile-emoji">🔍</span>
+          <h3>4. Tebak Gambar</h3>
+          <p>Dengar petunjuk dan tebak gambarnya</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ARENA PERMAINAN INTERAKTIF ==================== -->
+    <section id="screen-game-play" class="screen">
+      <div class="game-play-header">
+        <button class="btn-small-back" onclick="bukaMenuPermainan()">⬅️ Pilih Game Lain</button>
+        <h2 id="gamePlayTitle">Judul Permainan</h2>
+        <div class="game-score-pill" id="gameProgressPill">1 / 6</div>
+      </div>
+
+      <div id="gameBoard" class="game-board">
+        <!-- Area interaktif masing-masing permainan dirender oleh script.js -->
+      </div>
+    </section>
+
+    <!-- ==================== 6. KUIS & EVALUASI (15 SOAL) ==================== -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <div class="quiz-topic-badge" id="quizTopicBadge">💧 Soal Air</div>
+        <div class="quiz-progress-text" id="quizProgressText">Soal 1 dari 15</div>
+        <div class="quiz-stars-live" id="quizStarsLive">⭐ 0</div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 6.6%"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-illustration" id="quizIllustration">
+          <!-- Ilustrasi SVG soal -->
+        </div>
+        <h2 class="quiz-question" id="quizQuestion">Pertanyaan soal akan muncul di sini?</h2>
+
+        <div class="quiz-options" id="quizOptions">
+          <!-- 3 Pilihan jawaban besar dirender oleh script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. HALAMAN HASIL BELAJAR ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="result-ribbon">🏆 HASIL BELAJAR ANAK TK B 🏆</div>
+        <h2 class="result-name" id="resNamaAnak">Nama Anak: Teman Hebat</h2>
+        <p class="result-school" id="resNamaSekolah">Sekolah: TK Kelompok B</p>
+
+        <div class="result-stars-display" id="resStarsDisplay">
+          ⭐⭐⭐⭐⭐
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="stat-box stat-correct">
+            <span class="stat-label">Jawaban Benar</span>
+            <strong class="stat-val" id="resBenar">0</strong>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span class="stat-label">Jawaban Salah</span>
+            <strong class="stat-val" id="resSalah">0</strong>
+          </div>
+          <div class="stat-box stat-score">
+            <span class="stat-label">Nilai Akhir</span>
+            <strong class="stat-val" id="resNilai">0</strong>
+          </div>
+          <div class="stat-box stat-star">
+            <span class="stat-label">Jumlah Bintang</span>
+            <strong class="stat-val" id="resBintang">0 / 15</strong>
+          </div>
+        </div>
+
+        <div class="result-category-box">
+          <span>Kategori Capaian:</span>
+          <strong id="resKategori">Berkembang Sangat Baik (BSB)</strong>
+        </div>
+
+        <p class="result-motivation" id="resMotivasi">
+          Hebat sekali! Kamu sudah mengenal manfaat dan bahaya air, udara, serta api!
+        </p>
+
+        <!-- Status Pengiriman Google Spreadsheet -->
+        <div class="sheet-status-box" id="sheetStatusBox">
+          <span id="sheetStatusText">📊 Hasil belajar siap dikirim ke Google Spreadsheet Guru.</span>
+          <button class="btn-sync-sheet" id="btnKirimSheet" onclick="kirimKeSpreadsheet()">
+            📤 Kirim ke Spreadsheet
+          </button>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-res-repeat" onclick="ulangiSemua()">
+            🔄 Ulangi Permainan & Kuis
+          </button>
+          <button class="btn-res-finish" onclick="selesaiBelajar()">
+            ✅ Selesai
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Umpan Balik Instan Ramah Anak -->
+  <div id="feedbackOverlay" class="feedback-overlay hidden" role="alert">
+    <div class="feedback-popup" id="feedbackPopup">
+      <div class="feedback-emoji" id="feedbackEmoji">🎉</div>
+      <h3 id="feedbackTitle">Hebat! Jawabanmu benar!</h3>
+      <p id="feedbackSub">Kamu pintar sekali!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
